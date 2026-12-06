@@ -457,7 +457,7 @@
                             <div class="text-base sm:text-lg font-black text-slate-800">请在纸质田字格本上写出这个字</div>
                             <p class="text-xs sm:text-sm text-slate-500 font-medium">听读音和词组提示，独立在纸上默写，写完后核对正确字形与笔顺</p>
                         </div>
-                        <button id="showAnswerBtn" type="button" class="w-full py-4 sm:py-4.5 kid-btn-success text-white font-black text-base sm:text-lg rounded-2xl shadow-lg">
+                        <button id="showAnswerBtn" type="button" class="w-full py-4 sm:py-[18px] kid-btn-success text-white font-black text-base sm:text-lg rounded-2xl shadow-lg">
                             👀 纸上写好了，看正确笔顺
                         </button>
                     </div>
@@ -480,11 +480,11 @@
                         <div id="answerHint" class="text-base sm:text-lg text-center text-slate-800 font-black"></div>
 
                         <!-- 两个超大判定按钮：错 / 对 -->
-                        <div class="pt-1">
-                            <button id="wrongBtn" type="button" class="py-4 kid-btn-danger text-white font-black text-sm sm:text-base rounded-2xl shadow-lg">
+                        <div class="grid grid-cols-2 gap-3 pt-1">
+                            <button id="wrongBtn" type="button" class="py-4 px-2 kid-btn-danger text-white font-black text-sm sm:text-base rounded-2xl shadow-lg">
                                 ❌ 写错/不会 (重练)
                             </button>
-                            <button id="correctBtn" type="button" class="py-4 kid-btn-success text-white font-black text-sm sm:text-base rounded-2xl shadow-lg">
+                            <button id="correctBtn" type="button" class="py-4 px-2 kid-btn-success text-white font-black text-sm sm:text-base rounded-2xl shadow-lg">
                                 ✅ 纸上写对啦 (顺延)
                             </button>
                         </div>
