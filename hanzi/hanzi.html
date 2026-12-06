@@ -6,9 +6,9 @@
     <meta name="referrer" content="no-referrer"/>
     <meta name="apple-mobile-web-app-capable" content="yes"/>
     <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
-    <meta name="apple-mobile-web-app-title" content="汉字听写"/>
-    <meta name="theme-color" content="#4f46e5"/>
-    <title>汉字听写小助手 · 小朋友趣味学汉字</title>
+    <meta name="apple-mobile-web-app-title" content="汉字小能手"/>
+    <meta name="theme-color" content="#059669"/>
+    <title>汉字小能手 · 小朋友趣味学汉字</title>
     <!-- 网站 Favicon 与 iOS / PWA 应用图标 -->
     <link rel="icon" type="image/x-icon" href="../icons/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png" />
@@ -70,7 +70,7 @@
             <div class="flex justify-between items-center h-8 mt-2.5 text-[11px] sm:text-xs opacity-95 border-t border-white/20 pt-2 font-bold leading-none overflow-x-auto no-scrollbar gap-1.5 sm:gap-2">
                 <span class="flex items-center whitespace-nowrap flex-shrink-0">🌟 待复习: <b id="dueCount" class="text-yellow-300 font-black ml-1 text-xs sm:text-sm">0</b> 字</span>
                 <span class="flex items-center whitespace-nowrap flex-shrink-0">🏆 已掌握: <b id="masteredCount" class="text-white font-black ml-1 text-xs sm:text-sm">0</b> 字</span>
-                <span class="flex items-center whitespace-nowrap flex-shrink-0">📝 错字: <b id="wrongCount" class="text-rose-200 font-black ml-1 text-xs sm:text-sm">0</b></span>
+                <span class="flex items-center whitespace-nowrap flex-shrink-0">📝 错字: <b id="wrongCount" class="text-rose-200 font-black ml-1 text-xs sm:text-sm">0</b> 字</span>
                 <span class="flex items-center whitespace-nowrap flex-shrink-0">🎈 累计: <b id="totalPracticed" class="text-emerald-300 font-black ml-1 text-xs sm:text-sm">0</b> 次</span>
             </div>
         </header>
@@ -133,7 +133,7 @@
                         </div>
 
                         <!-- 1. 听写与笔顺 (核心主推：支持 iPad 笔画手写纠错 + 纸上写核对) -->
-                        <div id="startBtn" class="bg-white rounded-3xl border-2 border-indigo-100 hover:border-indigo-300 p-4 shadow-sm hover:shadow-md transition-all active:scale-[0.98] cursor-pointer flex items-center justify-between group relative overflow-hidden">
+                        <div id="startBtn" role="button" tabindex="0" class="bg-white rounded-3xl border-2 border-indigo-100 hover:border-indigo-300 p-4 shadow-sm hover:shadow-md transition-all active:scale-[0.98] cursor-pointer flex items-center justify-between group relative overflow-hidden">
                             <div class="absolute top-0 left-0 bottom-0 w-2 bg-indigo-500"></div>
                             <div class="flex items-center space-x-3.5 pl-1">
                                 <div class="w-[52px] h-[52px] sm:w-14 sm:h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-3xl flex-shrink-0 shadow-sm border border-indigo-100">
@@ -151,7 +151,7 @@
                         </div>
 
                         <!-- 2. 听音选字闯关 -->
-                        <div id="choiceStartBtn" class="bg-white rounded-3xl border-2 border-amber-100 hover:border-amber-300 p-4 shadow-sm hover:shadow-md transition-all active:scale-[0.98] cursor-pointer flex items-center justify-between group relative overflow-hidden">
+                        <div id="choiceStartBtn" role="button" tabindex="0" class="bg-white rounded-3xl border-2 border-amber-100 hover:border-amber-300 p-4 shadow-sm hover:shadow-md transition-all active:scale-[0.98] cursor-pointer flex items-center justify-between group relative overflow-hidden">
                             <div class="absolute top-0 left-0 bottom-0 w-2 bg-amber-500"></div>
                             <div class="flex items-center space-x-3.5 pl-1">
                                 <div class="w-[52px] h-[52px] sm:w-14 sm:h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-3xl flex-shrink-0 shadow-sm border border-amber-100">
@@ -169,7 +169,7 @@
                         </div>
 
                         <!-- 3. 故事阅读巩固 -->
-                        <div id="storyStartBtn" class="bg-white rounded-3xl border-2 border-emerald-100 hover:border-emerald-300 p-4 shadow-sm hover:shadow-md transition-all active:scale-[0.98] cursor-pointer flex items-center justify-between group relative overflow-hidden">
+                        <div id="storyStartBtn" role="button" tabindex="0" class="bg-white rounded-3xl border-2 border-emerald-100 hover:border-emerald-300 p-4 shadow-sm hover:shadow-md transition-all active:scale-[0.98] cursor-pointer flex items-center justify-between group relative overflow-hidden">
                             <div class="absolute top-0 left-0 bottom-0 w-2 bg-emerald-500"></div>
                             <div class="flex items-center space-x-3.5 pl-1">
                                 <div class="w-[52px] h-[52px] sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-3xl flex-shrink-0 shadow-sm border border-emerald-100">
@@ -178,9 +178,9 @@
                                 <div>
                                     <div class="text-base sm:text-lg font-black text-slate-800 flex items-center space-x-2">
                                         <span>故事阅读巩固</span>
-                                        <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">📚 丁丁去公园</span>
+                                        <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">📚 丁丁一家去公园</span>
                                     </div>
-                                    <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">100% 已学字编成的连贯故事，支持筛读错字段、点字发音与加错字本</p>
+                                    <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">100% 已学字编成的连贯故事，支持只读含错字的段落、点字发音与加入错字本</p>
                                 </div>
                             </div>
                             <span class="text-emerald-400 group-hover:text-emerald-600 transition-colors text-xl font-black pr-2">➔</span>
@@ -211,7 +211,7 @@
                         </p>
 
                         <!-- 空错字本友好提示 -->
-                        <div id="wrongbookEmptyState" class="py-10 px-4 text-center rounded-2xl bg-emerald-50/60 border border-dashed border-emerald-200 hidden">
+                        <div id="wrongbookEmptyState" class="py-10 px-4 text-center rounded-2xl bg-emerald-50/80 border border-dashed border-emerald-200 hidden">
                             <div class="text-4xl mb-2">🎉</div>
                             <div class="text-base font-black text-emerald-800 mb-1">错字本空空如也！</div>
                             <p class="text-xs sm:text-sm text-emerald-600 max-w-sm mx-auto mb-4 font-medium">太棒啦！所有学过的汉字都已熟练掌握，没有积攒的错字。</p>
@@ -233,7 +233,7 @@
                                 <span>✍️</span>
                                 <span>专项听写错字本 (<span id="wrongTabCountBadge">0</span>)</span>
                             </button>
-                            <button id="practiceWrongChoiceBtn" type="button" class="w-full py-3.5 px-3 kid-btn-warning text-white text-sm sm:text-base font-black rounded-2xl shadow-sm flex items-center justify-center space-x-2 border border-amber-300">
+                            <button id="practiceWrongChoiceBtn" type="button" class="w-full py-3.5 px-3 kid-btn-warning text-white text-sm sm:text-base font-black rounded-2xl shadow-sm flex items-center justify-center space-x-2">
                                 <span>🎧</span>
                                 <span>听音选字强化</span>
                             </button>
@@ -268,7 +268,7 @@
                                 <div id="wallInspectorChar" class="w-12 h-12 rounded-xl bg-white border border-indigo-200 flex items-center justify-center text-3xl font-black text-slate-900 hanzi-font flex-shrink-0"></div>
                                 <div class="min-w-0">
                                     <div class="flex items-center space-x-2">
-                                        <span id="wallInspectorPinyin" class="text-base font-black text-indigo-600"></span>
+                                        <span id="wallInspectorPinyin" class="text-base font-bold text-indigo-600 pinyin-font"></span>
                                         <span id="wallInspectorHint" class="text-xs font-bold text-slate-600 truncate"></span>
                                     </div>
                                     <div id="wallInspectorMeta" class="text-xs text-slate-500 font-medium mt-0.5 truncate"></div>
@@ -277,7 +277,7 @@
                             <div class="flex items-center space-x-1.5 flex-shrink-0">
                                 <button id="wallInspectorSpeakBtn" type="button" class="px-2.5 py-1.5 rounded-xl kid-btn-primary text-white text-xs font-black">🔊 发音</button>
                                 <button id="wallInspectorWrongBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-black border border-rose-200">📕 加入错字</button>
-                                <button id="wallInspectorCloseBtn" type="button" class="w-7 h-7 rounded-full bg-slate-200/70 text-slate-500 text-xs font-bold flex items-center justify-center">✕</button>
+                                <button id="wallInspectorCloseBtn" type="button" class="w-7 h-7 rounded-full bg-slate-200/80 text-slate-500 text-xs font-bold flex items-center justify-center">✕</button>
                             </div>
                         </div>
 
@@ -339,7 +339,7 @@
                     <!-- 底部操作槽位：保持固定高度56px，切换下一题按钮时整体布局绝不产生任何位移跳动 -->
                     <div class="w-full max-w-sm h-14 min-h-[56px] flex items-center justify-center">
                         <div id="choiceHint" class="text-xs sm:text-sm font-bold text-slate-400 text-center select-none py-3">
-                            💡 没听清可点击上方大喇叭再次重听
+                            💡 没听清可以点上面的“再听一次发音”
                         </div>
                         <button id="choiceFeedback" class="w-full h-full rounded-2xl kid-btn-success text-white font-black text-base sm:text-lg shadow-md hidden items-center justify-center transition-all active:scale-[0.98]">
                             ✅ 选对啦！点这里进入下一题 ➔
@@ -386,7 +386,7 @@
                         <div class="text-left min-w-0">
                             <span class="text-xs text-slate-400 font-bold block">本题读音与词组</span>
                             <div class="flex items-baseline space-x-2.5 flex-wrap">
-                                <div id="questionPinyin" class="text-2xl sm:text-3xl font-black text-indigo-600 tracking-wider"></div>
+                                <div id="questionPinyin" class="text-2xl sm:text-3xl font-bold text-indigo-600 tracking-wider pinyin-font"></div>
                                 <div id="questionMaskedHint" class="text-sm sm:text-base font-black text-slate-700"></div>
                             </div>
                         </div>
@@ -427,7 +427,7 @@
 
                     <!-- 不会写看完动画后的操作按钮 -->
                     <div id="ipadAssistActionBar" class="w-full max-w-[360px] grid grid-cols-2 gap-2.5 hidden">
-                        <button id="ipadRetryQuizBtn" type="button" class="py-3 px-3 kid-btn-warning text-white text-xs sm:text-sm font-black rounded-2xl border border-amber-300">
+                        <button id="ipadRetryQuizBtn" type="button" class="py-3 px-3 kid-btn-warning text-white text-xs sm:text-sm font-black rounded-2xl">
                             🔄 看会了，重写一遍
                         </button>
                         <button id="ipadAssistWrongNextBtn" type="button" class="py-3 px-3 kid-btn-danger text-white text-xs sm:text-sm font-black rounded-2xl shadow-md">
@@ -439,10 +439,10 @@
                     <div id="ipadCompleteBar" class="w-full space-y-2.5 pt-1 hidden">
                         <div id="ipadCompleteInfo" class="text-sm sm:text-base text-center font-black text-slate-800"></div>
                         <div class="grid grid-cols-2 gap-3">
-                            <button id="ipadMarkWrongBtn" type="button" class="py-3.5 kid-btn-danger text-white font-black text-xs sm:text-sm rounded-2xl shadow-md">
+                            <button id="ipadMarkWrongBtn" type="button" class="py-3.5 px-2 kid-btn-danger text-white font-black text-sm sm:text-base rounded-2xl shadow-lg">
                                 📕 不太熟，记错重练
                             </button>
-                            <button id="ipadNextBtn" type="button" class="py-3.5 kid-btn-success text-white font-black text-sm sm:text-base rounded-2xl shadow-lg">
+                            <button id="ipadNextBtn" type="button" class="py-3.5 px-2 kid-btn-success text-white font-black text-sm sm:text-base rounded-2xl shadow-lg">
                                 ✅ 写好啦，下一题 ➔
                             </button>
                         </div>
@@ -464,7 +464,7 @@
 
                     <!-- 答案核对面板 -->
                     <div id="answerPanel" class="bg-white p-4 sm:p-5 rounded-3xl border-2 border-slate-100 shadow-sm space-y-3.5 hidden card-panel">
-                        <p class="text-xs sm:text-sm text-slate-600 text-center font-bold">请核对孩子纸上的字形与正确笔顺动画：</p>
+                        <p class="text-xs sm:text-sm text-slate-600 text-center font-bold">对照下面的正确笔顺，看看纸上写得对不对：</p>
 
                         <div class="paper-answer-stroke-wrap p-3 bg-slate-50 rounded-2xl border-2 border-slate-200 text-center flex flex-col justify-between card-subtle">
                             <strong class="block text-xs text-slate-600 mb-2 font-black">正确笔顺动画</strong>
@@ -482,10 +482,10 @@
                         <!-- 两个超大判定按钮：错 / 对 -->
                         <div class="grid grid-cols-2 gap-3 pt-1">
                             <button id="wrongBtn" type="button" class="py-4 px-2 kid-btn-danger text-white font-black text-sm sm:text-base rounded-2xl shadow-lg">
-                                ❌ 写错/不会 (重练)
+                                ❌ 写错/不会，记错重练
                             </button>
                             <button id="correctBtn" type="button" class="py-4 px-2 kid-btn-success text-white font-black text-sm sm:text-base rounded-2xl shadow-lg">
-                                ✅ 纸上写对啦 (顺延)
+                                ✅ 写对啦，下一题 ➔
                             </button>
                         </div>
                     </div>
@@ -498,7 +498,7 @@
                 <div class="bg-white p-3.5 rounded-3xl border-2 border-slate-100 shadow-sm flex items-center justify-between card-panel">
                     <div class="text-sm font-black text-slate-800 flex items-center space-x-1.5 flex-wrap">
                         <span class="text-base">📖</span>
-                        <span>连贯故事：第 <strong id="storyCurrentNumber" class="text-indigo-600">1</strong> / <span id="storyTotalNumber">51</span> 段</span>
+                        <span>连贯故事：第 <strong id="storyCurrentNumber" class="text-indigo-600">1</strong> / <span id="storyTotalNumber">57</span> 段</span>
                         <span id="storyFilterBadge" class="hidden text-xs bg-rose-100 text-rose-700 font-bold px-2 py-0.5 rounded-full"></span>
                     </div>
                     <button id="quitStoryBtn" class="text-xs sm:text-sm px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold active:scale-95 transition-all flex-shrink-0">
@@ -510,8 +510,8 @@
                 <div class="bg-white p-2.5 sm:p-3 rounded-2xl border-2 border-slate-100 shadow-sm flex flex-wrap items-center justify-between gap-2 card-panel">
                     <div class="flex items-center gap-1.5 flex-wrap">
                         <button id="storyFilterAllBtn" type="button" class="story-filter-pill active">📚 全部段落</button>
-                        <button id="storyFilterWrongBtn" type="button" class="story-filter-pill">📕 错字段</button>
-                        <button id="storyFilterNewBtn" type="button" class="story-filter-pill">🌱 新字段</button>
+                        <button id="storyFilterWrongBtn" type="button" class="story-filter-pill">📕 含错字</button>
+                        <button id="storyFilterNewBtn" type="button" class="story-filter-pill">🌱 含新字</button>
                     </div>
                     <select id="storyJumpSelect" aria-label="快速跳转到指定段落" class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 font-bold text-slate-700 max-w-[190px] sm:max-w-[230px] outline-none card-subtle"></select>
                 </div>
@@ -531,14 +531,14 @@
                     <!-- 点字助学条 -->
                     <div id="storyCharDetailBar" class="story-detail-bar">
                         <div id="storyDetailPlaceholder" class="text-xs sm:text-sm text-slate-500 font-bold text-center py-1">
-                            👆 点击故事中任意汉字，可听发音、看词组提示并一键加入错字本（虚线标红为错字本字）
+                            👆 点故事里的任意汉字，可以听发音、看词组并加入错字本（红色虚线是错字本里的字）
                         </div>
                         <div id="storyDetailContent" class="hidden flex items-center justify-between gap-2.5">
                             <div class="flex items-center space-x-2.5 min-w-0">
                                 <div id="storyDetailChar" class="w-11 h-11 rounded-xl bg-white border-2 border-indigo-200 flex items-center justify-center text-2xl font-black text-slate-900 hanzi-font flex-shrink-0"></div>
                                 <div class="min-w-0">
                                     <div class="flex items-center space-x-2">
-                                        <span id="storyDetailPinyin" class="text-base font-black text-indigo-600"></span>
+                                        <span id="storyDetailPinyin" class="text-base font-bold text-indigo-600 pinyin-font"></span>
                                         <span id="storyDetailHint" class="text-xs sm:text-sm font-bold text-slate-700 truncate"></span>
                                     </div>
                                 </div>
@@ -672,7 +672,7 @@
                     <div class="space-y-1.5 pt-1">
                         <label for="speechRate" class="block text-xs sm:text-sm font-bold text-slate-700">朗读语速</label>
                         <select id="speechRate" class="w-full text-xs sm:text-sm bg-slate-50 border-2 border-slate-200 rounded-2xl p-3 text-slate-800 font-bold outline-none card-subtle">
-                            <option value="0.65">很慢 (0.65x 适合低年级小幼幼)</option>
+                            <option value="0.65">很慢 (0.65x，适合刚开始学的小朋友)</option>
                             <option value="0.78" selected>较慢清晰 (0.78x，推荐小朋友)</option>
                             <option value="0.9">正常语速 (0.90x)</option>
                         </select>
@@ -708,7 +708,7 @@
 
                 <div class="space-y-3.5">
                     <div class="space-y-1.5">
-                        <label for="syncKeyInput" class="block text-xs sm:text-sm font-bold text-slate-700">专属同步密钥 (Sync Key)</label>
+                        <label for="syncKeyInput" class="block text-xs sm:text-sm font-bold text-slate-700">专属同步口令</label>
                         <input type="text" id="syncKeyInput" placeholder="输入专属同步口令 (例如: baby888)" autocomplete="off" spellcheck="false" class="w-full text-xs sm:text-sm bg-slate-50 border-2 border-slate-200 rounded-2xl p-3 text-slate-800 font-mono outline-none focus:border-indigo-500 focus:bg-white card-subtle" />
                         <p class="text-xs text-slate-400 leading-tight font-medium">
                             💡 手机、平板与电脑输入相同的密钥，学习进度即可自动打通！
