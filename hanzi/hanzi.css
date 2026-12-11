@@ -3,6 +3,14 @@
    Hanzi Learning Module Specific Styles (Extends ../css/style.css)
    ============================================================ */
 
+.hanzi-font {
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", "BiauKai", "DFKai-SB", "楷体", serif;
+}
+
+.pinyin-font {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
 
 /* ================== 笔顺演示田字格 ================== */
 .answer-stroke-grid {
@@ -95,7 +103,7 @@
     border-radius: 20px;
     background: #ffffff;
     color: var(--text);
-    font-family: "KaiTi", "STKaiti", "楷体", "BiauKai", serif;
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", "BiauKai", "DFKai-SB", "楷体", serif;
     font-size: clamp(40px, 10vw, 64px);
     font-weight: 800;
     line-height: 1;
@@ -238,7 +246,7 @@
     color: #9f1239;
     font-size: 18px;
     font-weight: 700;
-    font-family: "KaiTi", "STKaiti", "楷体", serif;
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", "BiauKai", "DFKai-SB", "楷体", serif;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -289,6 +297,13 @@
     transform: scale(1.12);
 }
 
+.wrong-item-level {
+    font-size: 0.72rem;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    opacity: 0.75;
+    font-weight: 600;
+}
+
 .result-chip {
     padding: 8px 14px;
     border-radius: 16px;
@@ -296,11 +311,21 @@
     border: 2px solid #fed7aa;
     font-size: 18px;
     font-weight: 700;
-    font-family: "KaiTi", "STKaiti", "楷体", serif;
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", "BiauKai", "DFKai-SB", "楷体", serif;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.result-chip:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.result-chip:active {
+    transform: scale(0.95);
 }
 
 .result-chip.correct {
@@ -344,6 +369,32 @@
     border-top: 2px dashed #f1f5f9;
 }
 
+.verdict-review-time {
+    font-size: 0.8rem;
+    margin-left: 6px;
+}
+
+.answer-hint-main {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.answer-hint-char {
+    font-size: 1.5em;
+    line-height: 1.1;
+    color: var(--text);
+}
+
+.answer-hint-note {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
 /* ================== 随机短文故事纸卡 ================== */
 .story-paper {
     box-sizing: border-box;
@@ -368,13 +419,14 @@
     max-width: 100%;
     min-width: 0;
     color: #78350f;
-    font-family: "KaiTi", "STKaiti", "楷体", "BiauKai", serif;
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", "BiauKai", "DFKai-SB", "楷体", serif;
     font-size: clamp(22px, 5.5vw, 32px);
     line-height: 1.85;
     text-align: left;
     font-weight: 600;
-    word-break: break-all;
-    overflow-wrap: anywhere;
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-break: strict;
     white-space: normal;
 }
 
@@ -391,8 +443,9 @@
     ruby-position: over;
     -webkit-ruby-position: over;
     white-space: normal;
-    word-break: break-all;
-    overflow-wrap: anywhere;
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-break: strict;
     cursor: pointer;
     margin: 0 1px;
     padding: 0;
@@ -428,7 +481,7 @@
 }
 
 .story-rt {
-    font-family: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 0.44em;
     font-weight: 700;
     color: var(--primary, #4f46e5);
@@ -512,7 +565,12 @@ html.dark .wrong-remove-btn:hover {
 /* ================== 防误触/防双击核对按钮锁定动效与状态 ================== */
 #showAnswerBtn,
 #wrongBtn,
-#correctBtn {
+#correctBtn,
+#ipadMarkWrongBtn,
+#ipadNextBtn,
+#ipadAssistWrongNextBtn,
+#practiceWrongBtn,
+#replayAnswerStrokeBtn {
     transition: opacity 0.25s cubic-bezier(0.2, 0, 0, 1),
                 filter 0.25s cubic-bezier(0.2, 0, 0, 1),
                 transform 0.08s ease,
@@ -521,7 +579,12 @@ html.dark .wrong-remove-btn:hover {
 
 #showAnswerBtn:disabled,
 #wrongBtn:disabled,
-#correctBtn:disabled {
+#correctBtn:disabled,
+#ipadMarkWrongBtn:disabled,
+#ipadNextBtn:disabled,
+#ipadAssistWrongNextBtn:disabled,
+#practiceWrongBtn:disabled,
+#replayAnswerStrokeBtn:disabled {
     opacity: 0.55 !important;
     cursor: not-allowed !important;
     pointer-events: none !important;
@@ -717,7 +780,7 @@ html.dark .story-ruby.story-reading .story-char {
     border: 1.5px solid #e2e8f0;
     background: #f8fafc;
     color: #334155;
-    font-family: "KaiTi", "STKaiti", "楷体", serif;
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", "BiauKai", "DFKai-SB", "楷体", serif;
     font-size: 22px;
     font-weight: 800;
     display: flex;

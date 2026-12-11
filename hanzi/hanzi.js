@@ -44,6 +44,7 @@ const state = {
     storySpeakingCharIndex: -1,
     storyCharHighlightTimer: null,
     storyReadToken: 0,
+    isStoryReading: false,
     currentUtterance: null,
     speechToken: 0,
     speakDelayTimer: null,
@@ -486,7 +487,7 @@ function updateSyncOverviewBadge() {
         const displayKey = key.length > 10 ? `${key.slice(0, 8)}...` : key;
         els.syncOverviewNote.textContent = `已绑定云端同步 (${displayKey})`;
     } else {
-        els.syncOverviewNote.textContent = "支持 Cloudflare 云端备份与多端同步";
+        els.syncOverviewNote.textContent = "支持云端备份与多设备同步";
     }
 }
 
@@ -664,7 +665,7 @@ function updateStatsForAnswer(item, isCorrect) {
             charStats.level = newLevel;
             charStats.nextReviewDate = calculateNextReview(newLevel);
         }
-        if (state.isWrongPractice || charStats.streak >= 2 || newLevel >= 2) {
+        if (charStats.streak >= 2 || newLevel >= 2) {
             charStats.inWrongBook = false;
         }
     } else {
@@ -867,7 +868,7 @@ function refreshHomeStats() {
                 const charSpan = document.createElement("span");
                 charSpan.className = "wrong-char-click";
                 charSpan.title = `点击发音 🔊 | 累计错误 ${charStats.wrong} 次，错误率 ${wrongRate}%`;
-                charSpan.innerHTML = `<span>${item.char}</span> <span style="font-size: 0.72rem; font-family: ui-sans-serif, system-ui; opacity: 0.75; font-weight: normal;">Lv.${charStats.level || 0}</span>`;
+                charSpan.innerHTML = `<span>${item.char}</span> <span class="wrong-item-level">Lv.${charStats.level || 0}</span>`;
                 charSpan.addEventListener("click", () => {
                     speakSingleCharacter(item.char);
                 });
@@ -962,7 +963,7 @@ function createSession() {
         pool = getDueCharacters(stats);
         if (pool.length === 0) {
             if (window.kidToast) {
-                window.kidToast("🎉 今日待复习汉字已全部完成！已为您切换至全部已学汉字巩固", "success");
+                window.kidToast("🎉 今日待复习已经全部完成啦！自动切到全部已学汉字继续巩固", "success");
             }
             pool = [...HANZI_DATA];
         }
@@ -975,7 +976,7 @@ function createSession() {
         pool = getWrongCharacters(stats);
         if (pool.length === 0) {
             if (window.kidToast) {
-                window.kidToast("错字本还是空的，太棒了！已为您切换至今日待复习 👏", "success");
+                window.kidToast("错字本空空如也，太棒啦！自动切到今日待复习 👏", "success");
             }
             pool = getDueCharacters(stats);
             if (pool.length === 0) pool = [...HANZI_DATA];
@@ -984,7 +985,7 @@ function createSession() {
         pool = HANZI_DATA;
     }
 
-    return shuffle(prioritizeForReview(pool, stats)); // 不分轮：练完所选范围的全部字，随时可退出
+    return prioritizeForReview(pool, stats); // 保持新字/错字/到期优先级，同梯队内部已随机
 }
 
 // 优先级：1. 从未练过的新字(越晚加入越靠前) 2. 错字本/Lv.0 3. 今日到期(低级优先) 4. 练习次数少的近期字
@@ -1048,7 +1049,7 @@ function startSession(customItems = null) {
 
     loadDictationPreferences();
     state.mode = "dictation";
-    state.session = shuffle(items);
+    state.session = customItems ? shuffle(items) : [...items];
     state.currentIndex = 0;
     state.answers = [];
     state.speechRate = Number(els.speechRate.value);
@@ -1129,6 +1130,34 @@ function setDictationStrokeFeedback(text, type = "") {
     if (!els.dictationStrokeFeedback) return;
     els.dictationStrokeFeedback.textContent = text;
     els.dictationStrokeFeedback.className = `stroke-feedback ${type}`;
+}
+
+function renderCharSummary(container, item, noteText = "") {
+    if (!container || !item) return;
+    const pinyin = PINYIN_MAP[item.char] || "";
+    const main = document.createElement("div");
+    main.className = "answer-hint-main";
+
+    const charSpan = document.createElement("span");
+    charSpan.className = "answer-hint-char hanzi-font";
+    charSpan.textContent = item.char;
+
+    const pinyinSpan = document.createElement("span");
+    pinyinSpan.className = "pinyin-font text-indigo-600 font-bold";
+    pinyinSpan.textContent = `[${pinyin}]`;
+
+    const hintSpan = document.createElement("span");
+    hintSpan.textContent = `· ${item.hint}`;
+
+    main.append(charSpan, pinyinSpan, hintSpan);
+    container.replaceChildren(main);
+
+    if (noteText) {
+        const noteDiv = document.createElement("div");
+        noteDiv.className = "answer-hint-note";
+        noteDiv.textContent = noteText;
+        container.appendChild(noteDiv);
+    }
 }
 
 function renderQuestion() {
@@ -1282,7 +1311,7 @@ function beginHanziQuizSession(item, renderToken) {
                 } else {
                     note = `💪 终于写出来啦（错了 ${mistakeCount} 次，建议点“记错重练”巩固）`;
                 }
-                els.ipadCompleteInfo.textContent = `${item.char} [${pinyin}] · ${item.hint} — ${note}`;
+                renderCharSummary(els.ipadCompleteInfo, item, note);
             }
 
             setDictationStrokeFeedback(`🎉 “${item.char}”写好啦！`, "done");
@@ -1415,8 +1444,7 @@ function renderReview() {
     if (els.progressBar) {
         els.progressBar.style.width = `${((state.currentIndex + 1) / state.session.length) * 100}%`;
     }
-    const pinyin = PINYIN_MAP[item.char] || "";
-    if (els.answerHint) els.answerHint.textContent = `${item.char} [${pinyin}] · ${item.hint}`;
+    renderCharSummary(els.answerHint, item);
 
     els.paperPromptBox?.classList.add("hidden");
     els.answerPanel?.classList.remove("hidden");
@@ -1912,7 +1940,7 @@ function startChoice(customItems = null) {
     state.isWrongPractice = Boolean(customItems) || (els.categorySelect && els.categorySelect.value === "wrong");
 
     state.mode = "choice";
-    state.choiceSession = shuffle(items);
+    state.choiceSession = customItems ? shuffle(items) : [...items];
     state.choiceIndex = 0;
     state.choiceAnswers = [];
     state.speechRate = Number(els.speechRate.value);
@@ -2116,7 +2144,7 @@ function finishChoice() {
         const chip = document.createElement("span");
         chip.className = `result-chip ${answer.isCorrect ? "correct" : "wrong"}`;
         const cs = getCharStats(stats, answer.item.char);
-        chip.textContent = `${answer.item.char} (Lv.${cs.level})`;
+        chip.textContent = `${answer.item.char} (Lv.${cs.level}) 🔊`;
         chip.title = `${answer.isCorrect ? "一次选对" : "再次尝试后选对"} · 当前 Lv.${cs.level}，下次复习: ${formatDateDisplay(cs.nextReviewDate)}`;
         chip.addEventListener("click", () => speakSingleCharacter(answer.item.char));
         els.resultList.appendChild(chip);
@@ -2209,7 +2237,7 @@ function finishSession() {
         const textMeta = document.createElement("div");
         textMeta.className = "text-left min-w-0";
         const pinyin = PINYIN_MAP[answer.item.char] || "";
-        textMeta.innerHTML = `<div class="text-base font-black text-indigo-600">${pinyin}</div><div class="text-xs font-bold text-slate-500 truncate">${answer.item.hint}</div>`;
+        textMeta.innerHTML = `<div class="text-base font-bold text-indigo-600 pinyin-font">${pinyin}</div><div class="text-xs font-bold text-slate-500 truncate">${answer.item.hint}</div>`;
 
         leftInfo.append(charBox, textMeta);
 
@@ -2223,7 +2251,7 @@ function finishSession() {
         verdict.className = "result-verdict";
         const cs = getCharStats(stats, answer.item.char);
         const reviewText = cs.nextReviewDate ? formatDateDisplay(cs.nextReviewDate) : "待定";
-        verdict.innerHTML = `<span>${answer.isCorrect ? "✅ 写对过关" : "❌ 需重练巩固"}</span> <div><span class="level-badge ${cs.level >= 3 ? "level-mastered" : (cs.nextReviewDate <= Date.now() ? "level-due" : "")}">Lv.${cs.level}</span><span class="verdict-review-time" style="font-size: 0.8rem; margin-left: 6px;">下次: ${reviewText}</span></div>`;
+        verdict.innerHTML = `<span>${answer.isCorrect ? "✅ 写对过关" : "❌ 需重练巩固"}</span> <div><span class="level-badge ${cs.level >= 3 ? "level-mastered" : (cs.nextReviewDate <= Date.now() ? "level-due" : "")}">Lv.${cs.level}</span><span class="verdict-review-time">下次: ${reviewText}</span></div>`;
 
         card.append(topRow, verdict);
         els.resultList.appendChild(card);
@@ -2343,10 +2371,10 @@ function updateStoryDetailWrongBtn(inWrongBook) {
     const btn = els.storyDetailWrongToggleBtn;
     if (!btn) return;
     if (inWrongBook) {
-        btn.textContent = "✅ 已在错字本";
+        btn.textContent = "✅ 移出错字";
         btn.className = "px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-700 text-xs font-black border border-emerald-200";
     } else {
-        btn.textContent = "📕 加入错字本";
+        btn.textContent = "📕 加入错字";
         btn.className = "px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-black border border-rose-200";
     }
 }
@@ -2423,7 +2451,7 @@ function setStoryFilter(filter, preferredActualIndex = null) {
     if (indices.length === 0 && filter !== "all") {
         if (window.kidToast) {
             window.kidToast(
-                filter === "wrong" ? "错字本目前为空，已为您显示全部段落 🎉" : "暂无匹配的新字段落，已为您显示全部段落 🎉",
+                filter === "wrong" ? "错字本目前是空的，已显示全部段落 🎉" : "暂无匹配的新字段落，已显示全部段落 🎉",
                 "info"
             );
         }
@@ -2616,15 +2644,28 @@ function speakStory() {
         return;
     }
 
+    if (state.isStoryReading) {
+        stopAllSpeech();
+        stopStoryReading();
+        return;
+    }
+
     stopStoryReading();
     clearStoryCharHighlights();
 
     const chunks = splitStoryIntoChunks(state.currentStory);
+    if (chunks.length === 0) return;
+
+    state.isStoryReading = true;
+    if (els.storySpeakBtn) {
+        els.storySpeakBtn.textContent = "⏹ 停止朗读";
+    }
+
     const readToken = ++state.storyReadToken;
     const speakChunk = index => {
         if (readToken !== state.storyReadToken) return;
         if (index >= chunks.length) {
-            highlightStoryRange();
+            stopStoryReading();
             return;
         }
         const chunk = chunks[index];
@@ -2639,6 +2680,10 @@ function speakStory() {
 
 function stopStoryReading() {
     state.storyReadToken += 1;
+    state.isStoryReading = false;
+    if (els.storySpeakBtn) {
+        els.storySpeakBtn.textContent = "🔊 听本段朗读";
+    }
     highlightStoryRange();
 }
 
@@ -2773,8 +2818,8 @@ async function quitSession() {
 
 async function quitChoice() {
     const confirmed = await window.kidConfirmExitPractice({
-        title: "退出选字游戏？",
-        message: "确定要退出选字游戏吗？",
+        title: "退出听音选字？",
+        message: "确定要退出听音选字闯关吗？",
         confirmText: "确定退出",
         cancelText: "继续练习"
     });
@@ -2808,6 +2853,19 @@ async function resetAllData() {
 els.startBtn?.addEventListener("click", () => startSession());
 els.choiceStartBtn?.addEventListener("click", () => startChoice());
 els.storyStartBtn?.addEventListener("click", startStory);
+
+[
+    [els.startBtn, () => startSession()],
+    [els.choiceStartBtn, () => startChoice()],
+    [els.storyStartBtn, startStory]
+].forEach(([card, handler]) => {
+    card?.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            handler();
+        }
+    });
+});
 
 els.dictationModeIpadBtn?.addEventListener("click", () => setDictationWriteMode("ipad"));
 els.dictationModePaperBtn?.addEventListener("click", () => setDictationWriteMode("paper"));
