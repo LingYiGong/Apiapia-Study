@@ -1826,7 +1826,9 @@ const SPEECH_HINT_TAIL_MAP = {
     "分": "芬",
     "号": "浩",
     "和": "河",
-    "没": "煤"
+    "没": "煤",
+    "卜": "波",
+    "地": "帝"
 };
 
 function getSpeechHintText(item) {
