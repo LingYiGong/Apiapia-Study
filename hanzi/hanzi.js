@@ -1856,7 +1856,8 @@ const SPEECH_HINT_TAIL_MAP = {
     "和": "河",
     "没": "煤",
     "卜": "波",
-    "地": "帝"
+    "地": "帝",
+    "还": "孩"
 };
 
 function getSpeechHintText(item) {
