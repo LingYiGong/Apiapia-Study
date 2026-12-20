@@ -1830,7 +1830,7 @@ function speakText(text, {rate, onstart, onend, interrupt = true} = {}) {
 
 const SPEECH_HINT_TAIL_MAP = {
     "发": "珐",
-    "干": "淦",
+    "干": "赣",
     "兴": "杏",
     "什": "神",
     "都": "兜",
@@ -1848,16 +1848,39 @@ const SPEECH_HINT_TAIL_MAP = {
     "觉": "叫",
     "累": "泪",
     "间": "尖",
-    "乐": "勒",
+    "乐": "泐",
     "空": "崆",
     "中": "钟",
     "分": "芬",
     "号": "浩",
     "和": "河",
     "没": "煤",
-    "卜": "波",
     "地": "帝",
-    "还": "孩"
+    "还": "孩",
+    "处": "触",
+    "把": "靶",
+    "伯": "博",
+    "扫": "嫂",
+    "子": "紫",
+    "尾": "伟",
+    "那": "纳",
+    "合": "河",
+    "鲜": "仙",
+    "绿": "滤",
+    "会": "惠",
+    "肚": "杜"
+};
+
+const NEUTRAL_TONE_SPEECH_MAP = {
+    "了": {word: "好了", hintSpeech: "好了。好了的第二个字"},
+    "的": {word: "我的书", hintSpeech: "我的书。我的书中间那个字"},
+    "着": {word: "看着", hintSpeech: "看着。看着的第二个字"},
+    "们": {word: "我们", hintSpeech: "我们。我们的第二个字"},
+    "呀": {word: "好呀", hintSpeech: "好呀。好呀的第二个字"},
+    "吗": {word: "好吗", hintSpeech: "好吗。好吗的第二个字"},
+    "么": {word: "什么", hintSpeech: "什么。什么的第二个字"},
+    "呢": {word: "是谁呢", hintSpeech: "是谁呢。是谁呢的最后一个字"},
+    "卜": {word: "萝卜", hintSpeech: "萝卜。萝卜的第二个字"}
 };
 
 function getSpeechHintText(item) {
@@ -1877,10 +1900,19 @@ function findItem(char) {
 }
 
 function getCharSpeechText(char) {
+    if (NEUTRAL_TONE_SPEECH_MAP[char]) {
+        return NEUTRAL_TONE_SPEECH_MAP[char].word;
+    }
     return SPEECH_HINT_TAIL_MAP[char] || char;
 }
 
 function getItemSpeechText(item, mode = state.speechMode) {
+    const neutral = NEUTRAL_TONE_SPEECH_MAP[item.char];
+    if (neutral) {
+        if (mode === "char") return neutral.word;
+        if (mode === "twice") return `${neutral.word}。${neutral.word}。`;
+        return `${neutral.hintSpeech}。`;
+    }
     const lead = getCharSpeechText(item.char);
     if (mode === "char") return lead;
     if (mode === "twice") return `${lead}。${lead}。`;
@@ -2499,6 +2531,92 @@ function highlightStoryRange(start, end) {
     });
 }
 
+const STORY_WORD_PINYIN_MAP = {
+    "兔子": ["tù", "zi"],
+    "竹子": ["zhú", "zi"],
+    "狮子": ["shī", "zi"],
+    "肚子": ["dù", "zi"],
+    "鼻子": ["bí", "zi"],
+    "日子": ["rì", "zi"],
+    "桌子": ["zhuō", "zi"],
+    "椅子": ["yǐ", "zi"],
+    "被子": ["bèi", "zi"],
+    "筷子": ["kuài", "zi"],
+    "盖子": ["gài", "zi"],
+    "袋子": ["dài", "zi"],
+    "杯子": ["bēi", "zi"],
+    "豆子": ["dòu", "zi"],
+    "桃子": ["táo", "zi"],
+    "杏子": ["xìng", "zi"],
+    "儿子": ["ér", "zi"],
+    "爸爸": ["bà", "ba"],
+    "妈妈": ["mā", "ma"],
+    "爷爷": ["yé", "ye"],
+    "奶奶": ["nǎi", "nai"],
+    "哥哥": ["gē", "ge"],
+    "弟弟": ["dì", "di"],
+    "姐姐": ["jiě", "jie"],
+    "妹妹": ["mèi", "mei"],
+    "叔叔": ["shū", "shu"],
+    "伯伯": ["bó", "bo"],
+    "姑姑": ["gū", "gu"],
+    "衣服": ["yī", "fu"],
+    "眼睛": ["yǎn", "jing"],
+    "耳朵": ["ěr", "duo"],
+    "尾巴": ["wěi", "ba"],
+    "嘴巴": ["zuǐ", "ba"],
+    "头发": ["tóu", "fa"],
+    "石头": ["shí", "tou"],
+    "木头": ["mù", "tou"],
+    "月亮": ["yuè", "liang"],
+    "太阳": ["tài", "yang"],
+    "星星": ["xīng", "xing"],
+    "谢谢": ["xiè", "xie"],
+    "朋友": ["péng", "you"],
+    "故事": ["gù", "shi"],
+    "认识": ["rèn", "shi"],
+    "力气": ["lì", "qi"],
+    "凉快": ["liáng", "kuai"],
+    "窗户": ["chuāng", "hu"],
+    "早上": ["zǎo", "shang"],
+    "上面": ["shàng", "mian"],
+    "下面": ["xià", "mian"],
+    "里面": ["lǐ", "mian"],
+    "出来": ["chū", "lai"],
+    "回来": ["huí", "lai"],
+    "起来": ["qǐ", "lai"],
+    "出去": ["chū", "qu"],
+    "睡着": ["shuì", "zháo"]
+};
+
+function getStoryCharPinyins(text) {
+    const chars = Array.from(text || "");
+    const result = new Array(chars.length);
+    let i = 0;
+    while (i < chars.length) {
+        let matched = false;
+        for (let len = 3; len >= 2; len -= 1) {
+            if (i + len <= chars.length) {
+                const word = chars.slice(i, i + len).join("");
+                const pys = STORY_WORD_PINYIN_MAP[word];
+                if (pys && pys.length === len) {
+                    for (let k = 0; k < len; k += 1) {
+                        result[i + k] = pys[k];
+                    }
+                    i += len;
+                    matched = true;
+                    break;
+                }
+            }
+        }
+        if (!matched) {
+            result[i] = PINYIN_MAP[chars[i]] || "";
+            i += 1;
+        }
+    }
+    return result;
+}
+
 function renderStoryParagraphByPos(pos) {
     if (typeof STORY_SENTENCES === "undefined" || !Array.isArray(STORY_SENTENCES) || STORY_SENTENCES.length === 0) {
         return;
@@ -2531,6 +2649,7 @@ function renderStoryParagraphByPos(pos) {
         els.storyText.innerHTML = "";
         els.storyText.classList.toggle("show-pinyin", Boolean(state.showStoryPinyin));
         const chars = Array.from(state.currentStory);
+        const charPinyins = getStoryCharPinyins(state.currentStory);
         const NO_BREAK_BEFORE = new Set(["，", "。", "！", "？", "、", "；", "：", "”", "’", "）", "》", "】", "…", "—", ",", ".", "!", "?", ";", ":", ")", "]", "}"]);
         const NO_BREAK_AFTER = new Set(["“", "‘", "（", "《", "【", "(", "[", "{"]);
         chars.forEach((char, idx) => {
@@ -2551,7 +2670,7 @@ function renderStoryParagraphByPos(pos) {
                 span.textContent = char;
                 ruby.appendChild(span);
 
-                const pinyin = PINYIN_MAP[char] || "";
+                const pinyin = charPinyins[idx] || PINYIN_MAP[char] || "";
                 const rt = document.createElement("rt");
                 rt.className = "story-rt";
                 rt.textContent = pinyin;
